@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASUNG 프로젝트 체크리스트</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-check-circle"></i> ASUNG 프로젝트</h1>
+            <p class="subtitle">기능 구현 체크리스트</p>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-text" id="progressText">0%</span>
+            </div>
+        </header>
+
+        <div class="actions">
+            <button class="btn btn-primary" id="toggleAllBtn">
+                <i class="fas fa-check-double"></i> 전체 선택/해제
+            </button>
+            <button class="btn btn-success" id="exportBtn">
+                <i class="fas fa-copy"></i> JSON 복사
+            </button>
+        </div>
+
+        <div class="checklist-container" id="checklistContainer">
+            <!-- 체크리스트가 여기에 동적으로 생성됩니다 -->
+        </div>
+
+        <!-- 모달 창 -->
+        <div class="modal" id="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle"></h3>
+                    <button class="close-btn" id="closeBtn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <textarea id="jsonOutput" readonly></textarea>
+                    <div class="modal-actions">
+                        <button class="btn btn-primary" id="copyBtn">
+                            <i class="fas fa-copy"></i> 클립보드에 복사
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- JSON 입력 모달 (관리자용) -->
+        <div class="modal" id="jsonInputModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="jsonInputModalTitle">📋 받은 체크리스트 확인하기</h3>
+                    <button class="close-btn" id="jsonInputCloseBtn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">JSON 데이터 붙여넣기:</label>
+                        <textarea id="jsonInput" placeholder="여기에 받은 JSON 데이터를 붙여넣으세요..." style="width: 100%; height: 200px; padding: 15px; border: 2px solid #e2e8f0; border-radius: 10px; font-family: 'Courier New', monospace; font-size: 0.9rem; resize: vertical; background: #f7fafc;"></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn btn-primary" id="loadJsonBtn">
+                            <i class="fas fa-upload"></i> 데이터 불러오기
+                        </button>
+                        <button class="btn btn-info" id="clearAllBtn">
+                            <i class="fas fa-trash"></i> 모든 선택 초기화
+                        </button>
+                    </div>
+                    <div id="jsonLoadResult" style="margin-top: 15px; padding: 10px; border-radius: 8px; display: none;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 전송 확인 메시지 -->
+        <div class="toast" id="toast">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
